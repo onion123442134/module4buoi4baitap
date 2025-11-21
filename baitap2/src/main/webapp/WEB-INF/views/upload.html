@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload Song</title>
+</head>
+<body>
+<h2>Upload Bài Hát</h2>
+
+<div th:if="${error}" style="color:red;">
+    <p th:text="${error}"></p>
+</div>
+
+<form th:action="@{/upload}" th:object="${song}" method="post" enctype="multipart/form-data">
+    <label>Tên bài hát:</label><br>
+    <input type="text" th:field="*{title}" required/><br><br>
+
+    <label>Nghệ sĩ:</label><br>
+    <input type="text" th:field="*{artist}" required/><br><br>
+
+    <label>Thể loại:</label><br>
+    <select th:field="*{genre}">
+        <option th:each="g : ${genres}" th:value="${g}" th:text="${g}"></option>
+    </select><br><br>
+
+    <label>Chọn file bài hát:</label><br>
+    <input type="file" name="file" required/><br><br>
+
+    <button type="submit">Upload</button>
+</form>
+</body>
+</html>

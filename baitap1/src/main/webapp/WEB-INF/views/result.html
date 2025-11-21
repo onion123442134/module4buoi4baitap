@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Current Settings</title>
+</head>
+<body>
+
+<h2>Current Email Settings</h2>
+
+<p><b>Language:</b> <span th:text="${setting.language}"></span></p>
+<p><b>Page Size:</b> <span th:text="${setting.pageSize}"></span> emails/page</p>
+<p><b>Spams Filter:</b> <span th:text="${setting.spamFilter ? 'Enabled' : 'Disabled'}"></span></p>
+<p><b>Signature:</b></p>
+<pre th:text="${setting.signature}"></pre>
+
+<a href="/">Back to edit</a>
+
+</body>
+</html>

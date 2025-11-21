@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Kết quả tờ khai</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f6fc;
+            margin: 0;
+            padding: 0;
+        }
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-top: 30px;
+        }
+        .result-container {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 30px;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        p {
+            line-height: 1.6;
+            color: #34495e;
+        }
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        a:hover {
+            background-color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Thông tin tờ khai y tế</h2>
+
+<div class="result-container">
+    <p><b>Họ và tên:</b> <span th:text="${declaration.fullName}"></span></p>
+    <p><b>Ngày sinh:</b> <span th:text="${declaration.birthDate}"></span></p>
+    <p><b>Giới tính:</b> <span th:text="${declaration.gender}"></span></p>
+    <p><b>Số điện thoại:</b> <span th:text="${declaration.phone}"></span></p>
+    <p><b>Địa chỉ:</b> <span th:text="${declaration.address}"></span></p>
+    <p><b>Triệu chứng:</b>
+        <span th:text="${declaration.fever} ? 'Sốt ' : ''"></span>
+        <span th:text="${declaration.cough} ? 'Ho ' : ''"></span>
+        <span th:text="${declaration.difficultyBreathing} ? 'Khó thở ' : ''"></span>
+    </p>
+
+    <a th:href="@{/}">Cập nhật tờ khai</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách bài hát</title>
+</head>
+<body>
+<h2>Danh sách bài hát đã upload</h2>
+
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Tên bài hát</th>
+        <th>Nghệ sĩ</th>
+        <th>Thể loại</th>
+        <th>File</th>
+    </tr>
+    <tr th:each="song : ${songs}">
+        <td th:text="${song.title}"></td>
+        <td th:text="${song.artist}"></td>
+        <td th:text="${song.genre}"></td>
+        <td><a th:href="@{/${song.filePath}}" th:text="${song.filePath}"></a></td>
+    </tr>
+</table>
+
+<a th:href="@{/}">Upload thêm bài hát</a>
+</body>
+</html>

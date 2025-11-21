@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Tờ khai y tế</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f6fc;
+            margin: 0;
+            padding: 0;
+        }
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-top: 30px;
+        }
+        form {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 30px;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        label {
+            font-weight: bold;
+            color: #34495e;
+        }
+        input[type="text"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+        input[type="text"]:focus,
+        input[type="date"]:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+        input[type="checkbox"] {
+            margin-right: 5px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-right: 10px;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        span.error {
+            color: red;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Form tờ khai y tế</h2>
+
+<form th:action="@{/submit}" th:object="${declaration}" method="post">
+
+    <label>Họ và tên:</label><br>
+    <input type="text" th:field="*{fullName}"/>
+    <span th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}" class="error"></span>
+    <br>
+
+    <label>Ngày sinh:</label><br>
+    <input type="date" th:field="*{birthDate}"/>
+    <span th:if="${#fields.hasErrors('birthDate')}" th:errors="*{birthDate}" class="error"></span>
+    <br>
+
+    <label>Giới tính:</label><br>
+    <select th:field="*{gender}">
+        <option th:each="g : ${genders}" th:value="${g}" th:text="${g}"></option>
+    </select>
+    <span th:if="${#fields.hasErrors('gender')}" th:errors="*{gender}" class="error"></span>
+    <br>
+
+    <label>Số điện thoại:</label><br>
+    <input type="text" th:field="*{phone}"/>
+    <span th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}" class="error"></span>
+    <br>
+
+    <label>Địa chỉ:</label><br>
+    <input type="text" th:field="*{address}"/>
+    <span th:if="${#fields.hasErrors('address')}" th:errors="*{address}" class="error"></span>
+    <br>
+
+    <label>Triệu chứng (nếu có):</label><br>
+    <input type="checkbox" th:field="*{fever}"/> Sốt
+    <input type="checkbox" th:field="*{cough}"/> Ho
+    <input type="checkbox" th:field="*{difficultyBreathing}"/> Khó thở
+    <br><br>
+
+    <button type="submit">Gửi tờ khai</button>
+    <button type="reset">Hủy</button>
+
+</form>
+
+</body>
+</html>
